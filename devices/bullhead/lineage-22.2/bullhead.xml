@@ -32,8 +32,8 @@
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
-  <project path="frameworks/av" name="android_frameworks_av" remote="rthery" revision="9582f1ddc0f5af857d196ce04fc31c2326f3f880" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="rthery" revision="fdd8fbe6abec227110c95d931df2767d32f41035" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <project path="frameworks/av" name="android_frameworks_av" remote="rthery" revision="fe3aa600da987e7025db4612c1aad635c8f365f0" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="rthery" revision="7cd68460ac5a7e012327fd2b3e0ad84d1cc6dfb1" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="rthery" revision="220f728247bc39d4895bd6736c2b53b8a6598602" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="rthery" revision="394cce97dc6df523250c3257991c2e37d6dc0010" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk,sysui-studio" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="rthery" revision="7f4a3e24d5da4623f3b7b9a517352b4dbef3d2fa" upstream="refs/heads/lineage-22.2-bullhead" />
@@ -43,9 +43,9 @@
   <project path="hardware/qcom/display" name="Ultra-Legacy-Hippeastrum/android_hardware_qcom_display" remote="github" revision="22c917d9f36c48e252d05910faf81e23fa9677a8" upstream="refs/heads/lineage-22.2" groups="qcom,qcom_display,pdk-qcom" />
   <project path="hardware/qcom/media" name="Ultra-Legacy-Hippeastrum/android_hardware_qcom_media" remote="github" revision="be72de4fa4be75a20794c4b0d5beab982eb95bb5" upstream="refs/heads/lineage-22.2" groups="qcom,pdk-qcom" />
   <project path="hardware/sony/timekeep" name="android_hardware_sony_timekeep" remote="rthery" revision="e19d9cda29cdc1fd67ee8d266555a9cdb84e83af" upstream="refs/heads/lineage-22.2-bullhead" />
-  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="rthery" revision="d549816fad785ebdff0f3fae413b6501bd960378" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-fs,pdk-cw-tvc" />
-  <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="rthery" revision="0d667d81d77eb6193255b3abb1ac4d10fab8130d" upstream="refs/heads/lineage-22.2-bullhead" />
-  <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="rthery" revision="8a7946c42f5700ccaa68a431f3067410b05bdf14" upstream="refs/heads/lineage-22.2-bullhead" />
+  <project path="packages/apps/Settings" name="android_packages_apps_Settings" remote="rthery" revision="0c8ff57ee58bd51f1cf2e552b3316a9edfeb2810" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-fs,pdk-cw-tvc" />
+  <project path="packages/apps/SetupWizard" name="android_packages_apps_SetupWizard" remote="rthery" revision="2e621e9dfe9cc6fb79f163e7012e20b1cffe2c7b" upstream="refs/heads/lineage-22.2-bullhead" />
+  <project path="packages/apps/Updater" name="android_packages_apps_Updater" remote="rthery" revision="dc91705aa6ccf22aea60a4c149b07926bde5bb79" upstream="refs/heads/lineage-22.2-bullhead" />
   <project path="packages/services/Iwlan" name="android_packages_services_Iwlan" remote="rthery" revision="ce8856f2e3a44ca5191b1245e75821c013d707bb" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs" />
 
   <project path="device/lge/bullhead" name="android_device_lge_bullhead" remote="rthery" revision="c97174c6ab4a596e06f5bee5b844ba87dc79d0bd" upstream="refs/heads/lineage-22.2-bullhead" />
