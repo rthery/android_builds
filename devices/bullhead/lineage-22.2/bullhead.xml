@@ -32,7 +32,7 @@
     <linkfile src="root.bp" dest="Android.bp" />
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
-  <project path="frameworks/av" name="android_frameworks_av" remote="rthery" revision="e9287a9e60cdd227bb79d1404f99f11eb964a2e4" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
+  <project path="frameworks/av" name="android_frameworks_av" remote="rthery" revision="97ac19d5899fafbecde741e7e68442fc5698ffcd" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
   <project path="frameworks/base" name="android_frameworks_base" remote="rthery" revision="1dc609e07a6fab6eb5599fa35c371c92086b3573" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="rthery" revision="220f728247bc39d4895bd6736c2b53b8a6598602" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="rthery" revision="394cce97dc6df523250c3257991c2e37d6dc0010" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk,sysui-studio" />
