@@ -7,6 +7,11 @@ each user-facing requirement listed in test-report-areas.json with a plain
 status. Maintainer-only and not-applicable items are left out. The page
 depends only on these inputs and test-report-areas.json. Rewrites the index
 too. Commit and push the branch afterwards.
+
+--carried adds results that do not come from the release build itself. It is a
+JSON file: "fingerprint" of the build the export is from, and "rows" mapping a
+requirement id to a "status" and, for a limit, a "note". The page then shows no
+test date.
 """
 import argparse,datetime,html,json,pathlib,re,sys
 
@@ -16,6 +21,7 @@ p.add_argument('site',type=pathlib.Path,help='checkout of the test-reports branc
 p.add_argument('--release',required=True,type=pathlib.Path,help='release.json of the release build')
 p.add_argument('--private-values',type=pathlib.Path,help='file with one private value per line that must never appear')
 p.add_argument('--release-run',help='run that published and attested the package, when it differs from the build run')
+p.add_argument('--carried',type=pathlib.Path,help='JSON file with results from another build')
 p.add_argument('--repository',default='rthery/android_builds')
 a=p.parse_args()
 
@@ -55,9 +61,12 @@ report_json=(a.export/'report.json').read_text()
 private=[l.strip() for l in a.private_values.read_text().splitlines() if l.strip() and not l.startswith('#')] if a.private_values else []
 check('report.json',report_json,private)
 report=json.loads(report_json)
-fingerprint=release['fingerprint'].replace('test-keys','release-keys')
+carried=json.loads(a.carried.read_text()) if a.carried else {}
+if carried:
+ check(a.carried.name,a.carried.read_text(),private)
+fingerprint=carried.get('fingerprint') or release['fingerprint'].replace('test-keys','release-keys')
 if report['device'].get('Fingerprint')!=fingerprint:
- fail(f'the report is from {report["device"].get("Fingerprint")}, the release is {fingerprint}')
+ fail(f'the report is from {report["device"].get("Fingerprint")}, expected {fingerprint}')
 
 # "LGE Nexus 5X (bullhead)": the manufacturer is dropped from the title.
 named=re.fullmatch(r'(?:\S+ )?(.+?) \((\w+)\)',report['device'].get('Device',''))
@@ -74,10 +83,17 @@ def limit(requirement):
 
 areas=json.loads((pathlib.Path(__file__).resolve().parent/'test-report-areas.json').read_text())
 requirements={r['id']:r for r in report['requirements']}
+rows_carried=carried.get('rows',{})
+for rid,row in rows_carried.items():
+ if not any(rid in labels for labels in areas.values()):fail(f'{rid} is not on the page')
+ if row.get('status') not in STATUS_CLASS or (row['status']==LIMITS and not row.get('note')):fail(f'{rid} in {a.carried.name} needs a known status, and a note for a limit')
+def result(rid):
+ if rid in rows_carried:return rows_carried[rid]['status'],rows_carried[rid].get('note')
+ return status(requirements[rid]),limit(requirements[rid])
 tables=[]
 counts={WORKS:0,LIMITS:0,BROKEN:0,UNTESTED:0}
 for area,labels in areas.items():
- rows=[(label,status(requirements[rid]),limit(requirements[rid])) for rid,label in labels.items() if rid in requirements]
+ rows=[(label,*result(rid)) for rid,label in labels.items() if rid in requirements]
  rows=[r for r in rows if r[1]]
  for r in rows:counts[r[1]]+=1
  if rows:tables.append((area,rows))
@@ -85,6 +101,7 @@ for area,labels in areas.items():
 tag=release['lineage_version']
 built=datetime.datetime.fromtimestamp(int(release['build_date_utc']),datetime.timezone.utc).strftime('%Y-%m-%d')
 tested=report['generatedAt'][:10]
+if carried:tested=''
 server='https://github.com/'+a.repository
 run=a.release_run or release['run']
 run_url=f'{server}/actions/runs/{run}'
@@ -104,7 +121,7 @@ header=(f'<h1>{html.escape(phone)} ({html.escape(device)})</h1><dl>'
  f'<dt>ROM</dt><dd>LineageOS {html.escape(version)}, built {built}</dd>'
  f'<dt>Security patch</dt><dd>{html.escape(report["device"].get("Security patch",""))}</dd>'
  f'<dt>{"Release" if a.release_run else "Build"}</dt><dd><a href="{html.escape(run_url)}">GitHub Actions run {html.escape(run)}</a></dd>'
- f'<dt>Tested</dt><dd>{html.escape(tested)} with {html.escape(report["app"])}</dd></dl>')
+ +(f'<dt>Tested</dt><dd>{html.escape(tested)} with {html.escape(report["app"])}</dd>' if tested else '')+'</dl>')
 body=header+''.join(
  f'<h2>{html.escape(area)}</h2><div class="wrap"><table class="r">'
  +''.join(f'<tr><td>{html.escape(label)}'+(f'<small>{html.escape(note)}</small>' if note else '')+f'</td><td class="s">{badge(s)}</td></tr>' for label,s,note in rows)
