@@ -2,7 +2,7 @@
 
 Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): add a line under "Unreleased" with each change that ships, and rename that section to the release tag before approving the release. The testing prerelease shows "Unreleased" until then. Each tag's section is copied into the release description, with the security patch level line added second after an "Android:" line, first otherwise. Every line reads "Area: plain sentence."
 
-## Unreleased
+## 22.2-20261230-UNOFFICIAL-bullhead
 
 - LineageOS: upstream changes merged up to 2026-12-28, with the December 2026 Android security fixes.
 - Lock screen: the setting that hides media controls on the lock screen is applied each time the screen locks (CVE-2026-49912).
