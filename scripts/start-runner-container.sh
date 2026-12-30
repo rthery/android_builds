@@ -9,6 +9,9 @@ out_volume=${ROM_OUT_VOLUME:-eos-out-android}
 dist=$root/.local/github-runner-dist
 scripts=$(cd "$(dirname "$0")" && pwd)
 hook=$scripts/runner-job-started.sh
+# Docker's default profile (moby/profiles 9ee3204f0d0c) with pidfd_open returning ENOSYS:
+# Go's pidfd waits fail with EINVAL under OrbStack 2.3.2 x86 emulation, so Go must use its older wait path.
+seccomp=$scripts/runner-seccomp.json
 # Runner image: scripts/runner-image/Dockerfile (adds the arm64 libraries the 22.2 JDK needs).
 image=${ROM_RUNNER_IMAGE:-rom-actions-runner-image:l22}
 l22=$root/src/lineage-22.2
@@ -22,6 +25,7 @@ for directory in .local/github-runner-dist .local/build-lock .local/build-jdk cc
   [[ -d "$root/$directory" ]] || { echo "Missing $directory" >&2; exit 1; }
 done
 docker volume inspect "$out_volume" >/dev/null 2>&1 || { echo "Missing volume $out_volume" >&2; exit 1; }
+[[ -s "$seccomp" ]] || { echo "Missing $seccomp" >&2; exit 1; }
 [[ -x "$hook" ]] || { echo "Missing $hook" >&2; exit 1; }
 docker image inspect "$image" >/dev/null 2>&1 || { echo "Missing image $image; build scripts/runner-image" >&2; exit 1; }
 [[ -x "$dist/run.sh" && ! -e "$dist/.runner" ]] || { echo 'Runner directory must be a pristine, unconfigured extract' >&2; exit 1; }
@@ -39,7 +43,8 @@ while true; do
   export JITCONFIG
   # Jobs inherit the runner's environment, so the registration only travels as an argument.
   docker run --rm --name "$name" --platform linux/amd64 \
-    --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges --init \
+    --user 1000:1000 --cap-drop ALL --security-opt no-new-privileges \
+    --security-opt "seccomp=$seccomp" --init \
     -e HOME=/home/ubuntu -e ROM_RUNNER_CONTAINER=1 -e JITCONFIG \
     -e ACTIONS_RUNNER_HOOK_JOB_STARTED=/work/hooks/job-started.sh \
     --mount "type=bind,src=$hook,dst=/work/hooks/job-started.sh,readonly" \
