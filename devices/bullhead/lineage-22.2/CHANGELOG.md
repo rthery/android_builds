@@ -4,6 +4,11 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/): add a line und
 
 ## Unreleased
 
+- LineageOS: upstream changes merged up to 2026-12-28, with the December 2026 Android security fixes.
+- Lock screen: the setting that hides media controls on the lock screen is applied each time the screen locks (CVE-2026-49912).
+- Kernel:
+  - Security: fixes for futex priority inheritance, Bluetooth RFCOMM and SCO, and NFC, backported from upstream Linux.
+  - Boot: a failed read of the secure key storage is retried. Before, a single failure at boot led to the "Can't load Android system" screen although the data was intact. This may also be the cause of [issue 10](https://github.com/rthery/android_builds/issues/10), which is not confirmed yet.
 - Wi-Fi calling: the first call after boot now has sound. Before, the other side was silent until the second call.
 - Wi-Fi calling: comes back within seconds when the network closes the Wi-Fi calling connection while the phone sleeps. Before, the reconnect waited for the next wake, up to 17 minutes without Wi-Fi calling.
 

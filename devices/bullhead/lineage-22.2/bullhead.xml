@@ -33,7 +33,7 @@
     <linkfile src="bootstrap.bash" dest="bootstrap.bash" />
   </project>
   <project path="frameworks/av" name="android_frameworks_av" remote="rthery" revision="97ac19d5899fafbecde741e7e68442fc5698ffcd" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
-  <project path="frameworks/base" name="android_frameworks_base" remote="rthery" revision="25e57f4f3d47fb420d71f81c01f68e9eab2fcf4c" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
+  <project path="frameworks/base" name="android_frameworks_base" remote="rthery" revision="a5e4707fa86251ee2ec9d95d92ba99a13113d87b" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs,sysui-studio" />
   <project path="frameworks/opt/telephony" name="android_frameworks_opt_telephony" remote="rthery" revision="220f728247bc39d4895bd6736c2b53b8a6598602" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk" />
   <project path="hardware/interfaces" name="android_hardware_interfaces" remote="rthery" revision="394cce97dc6df523250c3257991c2e37d6dc0010" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk,sysui-studio" />
   <project path="hardware/lineage/interfaces" name="android_hardware_lineage_interfaces" remote="rthery" revision="7f4a3e24d5da4623f3b7b9a517352b4dbef3d2fa" upstream="refs/heads/lineage-22.2-bullhead" />
@@ -49,6 +49,6 @@
   <project path="packages/services/Iwlan" name="android_packages_services_Iwlan" remote="rthery" revision="ce8856f2e3a44ca5191b1245e75821c013d707bb" upstream="refs/heads/lineage-22.2-bullhead" groups="pdk-cw-fs,pdk-fs" />
 
   <project path="device/lge/bullhead" name="android_device_lge_bullhead" remote="rthery" revision="c97174c6ab4a596e06f5bee5b844ba87dc79d0bd" upstream="refs/heads/lineage-22.2-bullhead" />
-  <project path="kernel/lge/bullhead" name="android_kernel_lge_bullhead" remote="rthery" revision="30e445167cfc69371b37b3da0a3ffc0de7f46b99" upstream="refs/heads/lineage-22.2-bullhead" />
+  <project path="kernel/lge/bullhead" name="android_kernel_lge_bullhead" remote="rthery" revision="e84ebb2b90ffe4848c1f72350fa052d97ebdad99" upstream="refs/heads/lineage-22.2-bullhead" />
   <project path="vendor/lge/bullhead" name="nexus5x-dev/vendor_lge_bullhead" remote="github" revision="3bce2e142f622a354ae248214e31b6b4424fdfef" upstream="refs/heads/lineage-20.0" />
 </manifest>
