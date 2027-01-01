@@ -6,6 +6,10 @@
   "fork_upstreams": {
     "hardware/qcom/audio": "Ultra-Legacy-Hippeastrum/android_hardware_qcom_audio"
   },
+  "also_track": [
+    "external/chromium-webview/prebuilt/arm",
+    "external/chromium-webview/prebuilt/arm64"
+  ],
   "security": [
     {
       "file": "^build/release/flag_values/[^/]+/RELEASE_PLATFORM_SECURITY_PATCH\\.textproto$"
@@ -17,6 +21,9 @@
     {
       "file": "^android/[^/]+\\.xml$",
       "added": "refs/tags/android-"
+    },
+    {
+      "file": "^external/chromium-webview/prebuilt/"
     }
   ],
   "low": [

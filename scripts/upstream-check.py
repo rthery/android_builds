@@ -5,7 +5,9 @@ The baseline is the resolved manifest of the tree's latest release. Forks in
 the recipe (projects replacing a removed <upstream_owner>/<name>) are compared
 with the upstream branch they merge from, and a shallow blobless merge-tree
 says whether that merge is clean. Every other project tracking a GitHub branch
-is compared with the revision the release built. Each moved project is classed
+is compared with the revision the release built, and so are the "also_track"
+paths of upstream.json, which follow a branch the manifest names without
+refs/heads/ (WebView follows main). Each moved project is classed
 security, core or low (translations only) by the tree's upstream.json.
 Read-only for the source repositories; with --issue it keeps one tracking issue
 per week and comments when a new conflict or security change shows up.
@@ -78,13 +80,16 @@ pins={e.get('path') or e.get('name'):e.get('revision') for e in resolved.iter('p
 # Generated trees (vendor blobs) are built from the commit the recipe pins, not the one resolved.xml records.
 recipe_pins={e.get('path') or e.get('name'):e.get('revision') for e in recipe.iter('project')}
 
+also_track=rules.get('also_track',[])
+missing=[path for path in also_track if path not in pins]
+if missing:sys.exit(f'also_track paths not in the release manifest: {", ".join(missing)}')
 tracked,unchecked=[],[]
 for e in resolved.iter('project'):
  path=e.get('path') or e.get('name')
  ref=e.get('upstream') or ''
- if path in fork_paths or path in own or not ref.startswith('refs/heads/'):continue
+ if path in fork_paths or path in own or not (ref.startswith('refs/heads/') or path in also_track):continue
  repo=github(e.get('remote'),e.get('name'))
- if repo:tracked.append({'path':path,'repo':repo,'branch':ref[len('refs/heads/'):],'revision':recipe_pins.get(path,e.get('revision'))})
+ if repo:tracked.append({'path':path,'repo':repo,'branch':ref.removeprefix('refs/heads/'),'revision':recipe_pins.get(path,e.get('revision'))})
  else:unchecked.append(path)
 
 def heads(refs):
